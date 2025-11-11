@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems - Chapter 2 Summary & Quiz</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #2c3e50, #4a6491);
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        border-radius: 0 0 10px 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab-btn {
+        color: rgb(255, 145, 0);
+        font-weight: bold;
+        padding: 12px 25px;
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab-btn.active {
+        border-bottom: 3px solid #3498db;
+        color: #3498db;
+        font-weight: bold;
+      }
+
+      .tab-btn:hover {
+        background-color: #f0f0f0;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+      }
+
+      h3 {
+        color: #3498db;
+        margin: 25px 0 15px;
+      }
+
+      .summary-section {
+        margin-bottom: 30px;
+      }
+
+      .summary-section ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      .summary-section li {
+        margin-bottom: 8px;
+      }
+
+      .highlight {
+        background-color: #fff9e6;
+        padding: 15px;
+        border-left: 4px solid #f1c40f;
+        margin: 15px 0;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .quiz-container {
+        counter-reset: question;
+      }
+
+      .question {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .question::before {
+        counter-increment: question;
+        content: "Q" counter(question) ": ";
+        font-weight: bold;
+        color: #3498db;
+      }
+
+      .options {
+        margin: 15px 0;
+      }
+
+      .option {
+        display: block;
+        margin: 10px 0;
+        padding: 10px 15px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .option:hover {
+        background: #e9ecef;
+      }
+
+      .option.selected {
+        background: #d1ecf1;
+        border-color: #bee5eb;
+      }
+
+      .option.correct {
+        background: #d4edda;
+        border-color: #c3e6cb;
+      }
+
+      .option.incorrect {
+        background: #f8d7da;
+        border-color: #f5c6cb;
+      }
+
+      .feedback {
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 4px;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+
+      .feedback.incorrect {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+
+      .correct-answer {
+        font-weight: bold;
+        margin-top: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 12px 25px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #2980b9;
+      }
+
+      button:disabled {
+        background: #bdc3c7;
+        cursor: not-allowed;
+      }
+
+      .results {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-top: 30px;
+        display: none;
+      }
+
+      .score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 20px 0;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background: #3498db;
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .tab-btn {
+          padding: 10px 15px;
+          font-size: 1rem;
+        }
+
+        .tab-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Operating Systems</h1>
+        <p class="subtitle">
+          Chapter 2: Operating System Services - Summary & Quiz
+        </p>
+        <p style="color: #f1c40f; font-weight: bold">Eng \ Ebrahim Elghazaly</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="summary">
+          Chapter Summary
+        </button>
+        <button class="tab-btn" data-tab="quiz">50-Question Quiz</button>
+      </div>
+
+      <div id="summary" class="tab-content active">
+        <h2>Chapter 2: Operating System Services</h2>
+
+        <div class="summary-section">
+          <h3>Operating System Services</h3>
+          <p>
+            Operating systems provide an environment for execution of programs
+            and services to programs and users. Services can be divided into two
+            main categories:
+          </p>
+          <ul>
+            <li>
+              <strong>User-oriented services</strong> - Functions helpful to the
+              user
+            </li>
+            <li>
+              <strong>System-oriented services</strong> - Functions for
+              efficient system operation
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>User-Oriented Services</h3>
+          <ul>
+            <li>
+              <strong>User Interface</strong> - CLI, GUI, or touch-screen
+              interfaces
+            </li>
+            <li>
+              <strong>Program Execution</strong> - Load programs into memory and
+              run them
+            </li>
+            <li>
+              <strong>I/O Operations</strong> - Handle file and device
+              input/output
+            </li>
+            <li>
+              <strong>File-System Manipulation</strong> - Create, delete, read,
+              write files and directories
+            </li>
+            <li>
+              <strong>Communications</strong> - Exchange information between
+              processes
+            </li>
+            <li>
+              <strong>Error Detection</strong> - Detect and handle
+              hardware/software errors
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>System-Oriented Services</h3>
+          <ul>
+            <li>
+              <strong>Resource Allocation</strong> - Allocate CPU cycles,
+              memory, file storage, I/O devices
+            </li>
+            <li><strong>Logging</strong> - Track resource usage</li>
+            <li>
+              <strong>Protection and Security</strong> - Control access to
+              system resources
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>User Interfaces</h3>
+          <ul>
+            <li>
+              <strong>CLI (Command Line Interface)</strong> - Text-based
+              interface using commands
+            </li>
+            <li>
+              <strong>GUI (Graphical User Interface)</strong> - Visual interface
+              with icons, windows, menus
+            </li>
+            <li>
+              <strong>Touch-Screen Interfaces</strong> - Gesture-based
+              interfaces for mobile devices
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>System Calls</h3>
+          <p>
+            System calls provide a programming interface to OS services. Common
+            categories include:
+          </p>
+          <ul>
+            <li>
+              <strong>Process Control</strong> - Create, terminate, load,
+              execute processes
+            </li>
+            <li>
+              <strong>File Management</strong> - Create, delete, open, close,
+              read, write files
+            </li>
+            <li>
+              <strong>Device Management</strong> - Request, release, read, write
+              devices
+            </li>
+            <li>
+              <strong>Information Maintenance</strong> - Get/set time, system
+              data, attributes
+            </li>
+            <li>
+              <strong>Communications</strong> - Create connections, send/receive
+              messages
+            </li>
+            <li>
+              <strong>Protection</strong> - Control resource access permissions
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>System Programs</h3>
+          <p>
+            System programs provide a convenient environment for program
+            development and execution:
+          </p>
+          <ul>
+            <li>File manipulation utilities</li>
+            <li>Status information programs</li>
+            <li>File modification tools</li>
+            <li>Programming language support</li>
+            <li>Program loading and execution</li>
+            <li>Communications utilities</li>
+            <li>Background services (daemons)</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Linkers and Loaders</h3>
+          <ul>
+            <li>
+              <strong>Linker</strong> - Combines object files into executable
+              files
+            </li>
+            <li>
+              <strong>Loader</strong> - Brings programs into memory for
+              execution
+            </li>
+            <li>
+              <strong>Dynamic Linking</strong> - Libraries loaded as needed
+              during execution
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>OS Design and Implementation</h3>
+          <ul>
+            <li>
+              Separate <strong>policy</strong> (what to do) from
+              <strong>mechanism</strong> (how to do it)
+            </li>
+            <li>
+              User goals: Convenience, ease of use, reliability, safety, speed
+            </li>
+            <li>
+              System goals: Easy to design/implement/maintain, flexible,
+              reliable, efficient
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Operating System Structures</h3>
+          <ul>
+            <li>
+              <strong>Simple Structure</strong> - Minimal separation of
+              components (MS-DOS)
+            </li>
+            <li>
+              <strong>Monolithic Structure</strong> - All functionality in
+              kernel (Traditional UNIX)
+            </li>
+            <li>
+              <strong>Layered Approach</strong> - OS divided into hierarchical
+              layers
+            </li>
+            <li>
+              <strong>Microkernel</strong> - Minimal kernel with services in
+              user space (Mach)
+            </li>
+            <li>
+              <strong>Modules</strong> - Object-oriented approach with loadable
+              kernel modules
+            </li>
+            <li>
+              <strong>Hybrid Systems</strong> - Combine multiple approaches
+              (Windows, macOS)
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>System Boot</h3>
+          <p>
+            The process of starting a computer and loading the operating system:
+          </p>
+          <ul>
+            <li>Bootstrap loader locates and loads the kernel</li>
+            <li>BIOS or UEFI firmware initializes hardware</li>
+            <li>Kernel takes control and initializes the system</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>OS Debugging and Performance</h3>
+          <ul>
+            <li>Debugging tools: trace, profiling, core dumps</li>
+            <li>Performance tuning: identify and remove bottlenecks</li>
+            <li>Monitoring tools: top, Task Manager, performance counters</li>
+          </ul>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Key Takeaway:</strong> Operating systems provide essential
+            services through system calls and system programs, with different
+            structural approaches (monolithic, microkernel, hybrid) balancing
+            performance, security, and maintainability.
+          </p>
+        </div>
+      </div>
+
+      <div id="quiz" class="tab-content">
+        <h2>Chapter 2 Quiz - 50 Questions</h2>
+        <p>
+          Test your knowledge of Chapter 2 concepts. Select the best answer for
+          each question.
+        </p>
+
+        <div class="quiz-container" id="quizContainer">
+          <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" disabled>Previous</button>
+          <button id="nextBtn">Next</button>
+        </div>
+
+        <div class="results" id="results">
+          <h2>Quiz Results</h2>
+          <div class="score" id="score">0/50</div>
+          <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+          </div>
+          <p id="resultMessage"></p>
+          <button id="restartBtn">Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>Operating Systems - Chapter 2 Summary & Quiz</p>
+        <p style="color: #0004ff; font-weight: bold">Eng \ Ebrahim Elghazaly</p>
+      </div>
+    </footer>
+
+    <script>
+      // Tab functionality
+      document.querySelectorAll(".tab-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from all tabs and contents
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked tab and corresponding content
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Quiz data for Chapter 2
+      const quizData = [
+        {
+          question: "What is the primary purpose of operating system services?",
+          options: [
+            "To provide an environment for program execution",
+            "To create user applications",
+            "To manage hardware manufacturing",
+            "To design computer networks",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which of the following is NOT a user-oriented OS service?",
+          options: [
+            "Program execution",
+            "I/O operations",
+            "Resource allocation",
+            "File-system manipulation",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What type of interface allows direct command entry through text?",
+          options: ["GUI", "CLI", "Touch-screen interface", "Voice interface"],
+          correct: 1,
+        },
+        {
+          question:
+            "Which OS service handles creating, deleting, reading, and writing files?",
+          options: [
+            "Program execution",
+            "File-system manipulation",
+            "Communications",
+            "Error detection",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the programming interface to OS services called?",
+          options: [
+            "User interface",
+            "System calls",
+            "Hardware interface",
+            "Application menu",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which of these is a common API for POSIX-based systems?",
+          options: ["Win32 API", "POSIX API", "Java API", "Python API"],
+          correct: 1,
+        },
+        {
+          question:
+            "What method is commonly used to pass parameters to system calls?",
+          options: [
+            "Passing in registers",
+            "Sending email",
+            "Writing to display",
+            "Voice commands",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which system call category handles creating and terminating processes?",
+          options: [
+            "File management",
+            "Device management",
+            "Process control",
+            "Information maintenance",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What do system programs provide?",
+          options: [
+            "Hardware components",
+            "A convenient environment for program development",
+            "Network routers",
+            "Physical storage devices",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which system program category includes compilers and debuggers?",
+          options: [
+            "File manipulation",
+            "Status information",
+            "Programming language support",
+            "Communications",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What combines object files into a single executable file?",
+          options: ["Loader", "Compiler", "Linker", "Interpreter"],
+          correct: 2,
+        },
+        {
+          question: "What brings programs into memory for execution?",
+          options: ["Linker", "Loader", "Compiler", "Assembler"],
+          correct: 1,
+        },
+        {
+          question: "Why are applications typically operating system specific?",
+          options: [
+            "They use different programming languages",
+            "Each OS provides unique system calls and file formats",
+            "They require different hardware",
+            "Users have different preferences",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does ABI stand for?",
+          options: [
+            "Application Binary Interface",
+            "Advanced Binary Integration",
+            "Application Basic Interface",
+            "Advanced Boot Interface",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What principle suggests separating what needs to be done from how to do it?",
+          options: [
+            "Separation of policy from mechanism",
+            "Division of labor",
+            "Modular design",
+            "Layered approach",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which OS structure has all functionality in the kernel?",
+          options: ["Microkernel", "Layered", "Monolithic", "Hybrid"],
+          correct: 2,
+        },
+        {
+          question:
+            "What type of OS structure moves most services to user space?",
+          options: ["Monolithic", "Layered", "Microkernel", "Simple"],
+          correct: 2,
+        },
+        {
+          question: "Which communication method do microkernels typically use?",
+          options: [
+            "Shared memory",
+            "Message passing",
+            "Direct function calls",
+            "Network protocols",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What are loadable kernel modules (LKMs)?",
+          options: [
+            "User applications",
+            "Hardware components",
+            "Dynamically loadable kernel components",
+            "Network protocols",
+          ],
+          correct: 2,
+        },
+        {
+          question: "Which modern OS uses a hybrid structure?",
+          options: ["MS-DOS", "Traditional UNIX", "Windows", "Arduino"],
+          correct: 2,
+        },
+        {
+          question: "What is the core of macOS based on?",
+          options: [
+            "Windows NT",
+            "Linux",
+            "Mach microkernel and BSD Unix",
+            "MS-DOS",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is Darwin in the context of macOS?",
+          options: [
+            "The GUI interface",
+            "The kernel",
+            "A programming language",
+            "A file system",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which mobile OS is based on the Linux kernel?",
+          options: ["iOS", "Android", "Windows Mobile", "Blackberry OS"],
+          correct: 1,
+        },
+        {
+          question: "What virtual machine does Android use for executing apps?",
+          options: ["JVM", "Dalvik VM", "CLR", "V8"],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the first step in building an OS from source code?",
+          options: [
+            "Compile the kernel",
+            "Configure the kernel",
+            "Install the kernel",
+            "Boot the computer",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the final kernel image file called in Linux?",
+          options: ["linux.img", "vmlinuz", "kernel.bin", "os.image"],
+          correct: 1,
+        },
+        {
+          question: "What locates and loads the kernel during system startup?",
+          options: [
+            "Operating system",
+            "Bootstrap loader",
+            "User application",
+            "Network server",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does BIOS stand for?",
+          options: [
+            "Basic Input/Output System",
+            "Binary Input/Output Service",
+            "Boot Initialization Operating System",
+            "Basic Integrated Operating System",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is replacing BIOS in modern systems?",
+          options: ["GRUB", "UEFI", "MBR", "GPT"],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the process of finding and fixing errors in an OS called?",
+          options: ["Performance tuning", "Debugging", "Compiling", "Linking"],
+          correct: 1,
+        },
+        {
+          question: "What do OS generate to record error information?",
+          options: [
+            "Kernel modules",
+            "System calls",
+            "Log files",
+            "Boot records",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What does a core dump file capture?",
+          options: [
+            "Kernel source code",
+            "Memory of a process",
+            "Hardware specifications",
+            "Network packets",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is performance tuning primarily concerned with?",
+          options: [
+            "Adding new features",
+            "Removing bottlenecks",
+            "Changing the user interface",
+            "Adding system calls",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which tool traces system calls invoked by a process?",
+          options: ["gdb", "strace", "perf", "tcpdump"],
+          correct: 1,
+        },
+        {
+          question: "What does BCC stand for in Linux debugging?",
+          options: [
+            "Basic Compiler Collection",
+            "BPF Compiler Collection",
+            "Binary Code Compiler",
+            "Boot Configuration Controller",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which service is responsible for controlling access to resources?",
+          options: [
+            "Communication",
+            "Protection",
+            "Error detection",
+            "File management",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What do background services that run from boot to shutdown called?",
+          options: ["Applications", "Daemons", "Modules", "Libraries"],
+          correct: 1,
+        },
+        {
+          question: "Which approach divides the OS into hierarchical levels?",
+          options: ["Microkernel", "Monolithic", "Layered", "Hybrid"],
+          correct: 2,
+        },
+        {
+          question: "What is the main disadvantage of microkernels?",
+          options: [
+            "Difficult to extend",
+            "Poor security",
+            "Performance overhead",
+            "Hard to port",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What does the separation of policy from mechanism provide?",
+          options: [
+            "Better performance",
+            "Maximum flexibility",
+            "Smaller code size",
+            "Faster boot time",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which system call is used in FreeBSD to create a new process?",
+          options: ["exec()", "fork()", "wait()", "load()"],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the primary benefit of dynamically linked libraries?",
+          options: [
+            "Faster compilation",
+            "Smaller executable files",
+            "Better security",
+            "Easier debugging",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which of these is a system goal for OS design?",
+          options: [
+            "Convenient to use",
+            "Easy to learn",
+            "Easy to implement",
+            "Fast",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What type of system is Arduino?",
+          options: [
+            "Multitasking",
+            "Single-tasking",
+            "Distributed",
+            "Real-time",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does the 'top' program display?",
+          options: [
+            "File contents",
+            "System behavior measures",
+            "Network configuration",
+            "Hardware specifications",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is Kernighan's Law about?",
+          options: [
+            "Network performance",
+            "File system design",
+            "Debugging difficulty",
+            "Memory management",
+          ],
+          correct: 2,
+        },
+        {
+          question: "Which tool collects network packets?",
+          options: ["strace", "gdb", "tcpdump", "perf"],
+          correct: 2,
+        },
+        {
+          question: "What is the main purpose of system services?",
+          options: [
+            "Replace hardware components",
+            "Provide a convenient environment for program development",
+            "Design user interfaces",
+            "Manufacture computer systems",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which component is NOT part of the Android architecture?",
+          options: ["Linux kernel", "Dalvik VM", "Cocoa Touch", "SQLite"],
+          correct: 2,
+        },
+      ];
+
+      // Quiz functionality
+      let currentQuestion = 0;
+      let userAnswers = new Array(quizData.length).fill(null);
+      let quizSubmitted = false;
+
+      // Initialize quiz
+      function initializeQuiz() {
+        const quizContainer = document.getElementById("quizContainer");
+        quizContainer.innerHTML = "";
+
+        quizData.forEach((questionData, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.innerHTML = `
+                    ${questionData.question}
+                    <div class="options">
+                        ${questionData.options
+                          .map(
+                            (option, optIndex) => `
+                            <div class="option" data-index="${optIndex}">
+                                ${option}
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                    <div class="feedback"></div>
+                `;
+          quizContainer.appendChild(questionElement);
+        });
+
+        // Add event listeners to options
+        document.querySelectorAll(".option").forEach((option) => {
+          option.addEventListener("click", function () {
+            if (quizSubmitted) return;
+
+            const questionIndex = Array.from(
+              this.closest(".question").parentNode.children
+            ).indexOf(this.closest(".question"));
+            const optionIndex = parseInt(this.dataset.index);
+
+            // Clear previous selection for this question
+            const options = this.parentNode.querySelectorAll(".option");
+            options.forEach((opt) => opt.classList.remove("selected"));
+
+            // Select current option
+            this.classList.add("selected");
+
+            // Store user's answer
+            userAnswers[questionIndex] = optionIndex;
+
+            // Show immediate feedback
+            showImmediateFeedback(questionIndex);
+
+            // Update navigation buttons
+            updateNavigation();
+          });
+        });
+
+        // Show first question
+        showQuestion(0);
+        updateNavigation();
+      }
+
+      // Show specific question
+      function showQuestion(index) {
+        const questions = document.querySelectorAll(".question");
+        questions.forEach((question, i) => {
+          question.style.display = i === index ? "block" : "none";
+        });
+
+        // Update current question indicator
+        currentQuestion = index;
+
+        // Update navigation buttons
+        updateNavigation();
+
+        // Show feedback if quiz is submitted
+        if (quizSubmitted) {
+          showFeedback(index);
+        }
+      }
+
+      // Show immediate feedback for a question
+      function showImmediateFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+        const correctIndex = quizData[index].correct;
+        const userAnswer = userAnswers[index];
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        options[correctIndex].classList.add("correct");
+
+        if (userAnswer !== null && userAnswer !== correctIndex) {
+          options[userAnswer].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswer === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Update navigation buttons
+      function updateNavigation() {
+        document.getElementById("prevBtn").disabled = currentQuestion === 0;
+        document.getElementById("nextBtn").textContent =
+          currentQuestion === quizData.length - 1 ? "Submit" : "Next";
+      }
+
+      // Show feedback for a question (for submitted quiz)
+      function showFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        const correctIndex = quizData[index].correct;
+        options[correctIndex].classList.add("correct");
+
+        if (
+          userAnswers[index] !== null &&
+          userAnswers[index] !== correctIndex
+        ) {
+          options[userAnswers[index]].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswers[index] === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Calculate and display results
+      function showResults() {
+        const correctAnswers = userAnswers.reduce((count, answer, index) => {
+          return count + (answer === quizData[index].correct ? 1 : 0);
+        }, 0);
+
+        const scoreElement = document.getElementById("score");
+        const progressElement = document.getElementById("progress");
+        const resultMessage = document.getElementById("resultMessage");
+
+        scoreElement.textContent = `${correctAnswers}/${quizData.length}`;
+        progressElement.style.width = `${
+          (correctAnswers / quizData.length) * 100
+        }%`;
+
+        let message = "";
+        if (correctAnswers === quizData.length) {
+          message = "Perfect! You have mastered Chapter 2 concepts.";
+        } else if (correctAnswers >= quizData.length * 0.8) {
+          message = "Excellent! You have a strong understanding of Chapter 2.";
+        } else if (correctAnswers >= quizData.length * 0.6) {
+          message =
+            "Good job! You have a solid foundation but could review some concepts.";
+        } else {
+          message = "Keep studying! Review the chapter summary and try again.";
+        }
+
+        resultMessage.textContent = message;
+        document.getElementById("results").style.display = "block";
+      }
+
+      // Event listeners for navigation
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentQuestion > 0) {
+          showQuestion(currentQuestion - 1);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentQuestion < quizData.length - 1) {
+          showQuestion(currentQuestion + 1);
+        } else {
+          // Submit quiz
+          quizSubmitted = true;
+
+          // Show feedback for all questions
+          for (let i = 0; i < quizData.length; i++) {
+            showFeedback(i);
+          }
+
+          // Show all questions
+          document.querySelectorAll(".question").forEach((question) => {
+            question.style.display = "block";
+          });
+
+          // Hide navigation buttons
+          document.querySelector(".controls").style.display = "none";
+
+          // Show results
+          showResults();
+        }
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        // Reset quiz state
+        currentQuestion = 0;
+        userAnswers = new Array(quizData.length).fill(null);
+        quizSubmitted = false;
+
+        // Hide results
+        document.getElementById("results").style.display = "none";
+
+        // Show navigation buttons
+        document.querySelector(".controls").style.display = "flex";
+
+        // Reinitialize quiz
+        initializeQuiz();
+      });
+
+      // Initialize the quiz when the page loads
+      initializeQuiz();
+    </script>
+  </body>
+</html>
